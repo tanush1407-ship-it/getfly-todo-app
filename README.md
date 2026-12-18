@@ -1,4 +1,4 @@
-# GetFly Tasks
+# GetFly Task App 
 
 GetFly Tasks is a private, multi-user task management app built for the GetFly Technologies React internship assignment. Each person signs in to a separate account and manages only their own tasks.
 
