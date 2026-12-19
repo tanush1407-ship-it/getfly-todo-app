@@ -162,6 +162,3 @@ For the React production build, run from the project root:
 npm run build
 ```
 
-## Assignment submission
-
-Submit the GitHub repository link with the frontend, backend, and this README. Add application screenshots when available and ensure the repository is accessible to the reviewer.
