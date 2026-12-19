@@ -30,9 +30,9 @@ try {
     body: JSON.stringify({ name: 'Smoke Check User', email: `smoke-${randomUUID()}@example.invalid`, password: randomBytes(24).toString('base64url') })
   })
   assert.equal(unavailableRegistration.status, 503)
-  assert.match((await unavailableRegistration.json()).message, /MONGODB_URI/)
+  assert.match((await unavailableRegistration.json()).message, /Database (is not configured|connection is unavailable)/i)
 
-  console.log('API smoke checks passed: health, protected task route, logout, and missing-database response.')
+  console.log('API smoke checks passed: health, protected task route, logout, and database-unavailable response.')
 } finally {
   await new Promise((resolve) => server.close(resolve))
 }

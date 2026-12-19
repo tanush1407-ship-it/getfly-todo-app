@@ -18,8 +18,25 @@ const port = Number(process.env.PORT) || 4000
 try {
   await connectDatabase()
 } catch (error) {
-  const errorCode = error.code || error.cause?.code || 'unknown error code'
+  const pending = [error]
+  const seen = new Set()
+  let errorCode = 'unavailable'
+  while (pending.length && errorCode === 'unavailable') {
+    const current = pending.pop()
+    if (!current || typeof current !== 'object' || seen.has(current)) continue
+    seen.add(current)
+    if (typeof current.code === 'string') {
+      errorCode = current.code
+      break
+    }
+    if (current.cause) pending.push(current.cause)
+    if (current.reason) pending.push(current.reason)
+    if (current.error) pending.push(current.error)
+    if (current.servers?.values) {
+      for (const server of current.servers.values()) if (server.error) pending.push(server.error)
+    }
+  }
   console.error(`MongoDB connection failed: ${error.name || 'Error'} (${errorCode}). Connection details are omitted to protect credentials.`)
-  console.error('The API will remain available for health checks; data routes will return a setup message.')
+  console.error('The API will remain available for health checks; data routes will report database unavailability.')
 }
 app.listen(port, () => console.log(`GetFly API listening on http://localhost:${port}`))
